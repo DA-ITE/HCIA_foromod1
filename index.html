@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foro de reflexión - Gestión del aula virtual</title>
+</head>
+<body>
+
+<div id="sise-foro-reflexion">
+
+<style>
+#sise-foro-reflexion{
+  --red:#FF0050;
+  --dark:#231F20;
+  --soft:#FFF1F5;
+  --border:#F7D4E0;
+  --gray:#555;
+  font-family:Arial, sans-serif;
+  width:100%;
+  margin:0;
+  color:var(--dark);
+}
+
+#sise-foro-reflexion *{box-sizing:border-box;}
+
+#sise-foro-reflexion .foro-card{
+  background:linear-gradient(135deg,#231F20 0%,#30292B 55%,#FF0050 180%);
+  color:white;
+  border-radius:12px;
+  padding:34px;
+  position:relative;
+  overflow:hidden;
+}
+
+#sise-foro-reflexion .foro-card:after{
+  content:"";
+  position:absolute;
+  width:280px;
+  height:280px;
+  border:2px solid rgba(255,255,255,.12);
+  border-radius:50%;
+  right:-90px;
+  top:-100px;
+}
+
+#sise-foro-reflexion .title-row{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+  position:relative;
+  z-index:2;
+}
+
+#sise-foro-reflexion .title-icon{
+  width:54px;
+  height:54px;
+  min-width:54px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#sise-foro-reflexion svg{
+  width:30px;
+  height:30px;
+  stroke:var(--red);
+  fill:none;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+#sise-foro-reflexion h2{
+  margin:0;
+  font-size:34px;
+  line-height:1.15;
+  font-weight:900;
+  color:white;
+}
+
+#sise-foro-reflexion .subtitle{
+  margin-top:10px;
+  color:#F7D4E0;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+
+#sise-foro-reflexion .content{
+  margin-top:24px;
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+#sise-foro-reflexion .box{
+  background:white;
+  color:#333;
+  border-radius:10px;
+  padding:22px;
+  line-height:1.7;
+  font-size:15px;
+}
+
+#sise-foro-reflexion .box h3{
+  margin:0 0 12px;
+  color:var(--red);
+  font-size:20px;
+  font-weight:900;
+}
+
+#sise-foro-reflexion .box p{margin:0 0 12px;}
+#sise-foro-reflexion .box p:last-child{margin-bottom:0;}
+#sise-foro-reflexion .wide{grid-column:1 / -1;}
+
+#sise-foro-reflexion .question-box{
+  background:var(--soft);
+  border:1px solid var(--border);
+  border-left:7px solid var(--red);
+}
+
+#sise-foro-reflexion .section-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+#sise-foro-reflexion .section-header svg{
+  width:26px;
+  height:26px;
+  min-width:26px;
+}
+
+#sise-foro-reflexion ul,
+#sise-foro-reflexion ol{
+  margin:8px 0 0;
+  padding-left:20px;
+  line-height:1.75;
+}
+
+#sise-foro-reflexion li{margin-bottom:6px;}
+
+#sise-foro-reflexion .highlight{
+  font-size:18px;
+  font-weight:900;
+  color:var(--dark);
+  line-height:1.5;
+}
+
+#sise-foro-reflexion .quote{
+  background:#231F20;
+  color:white;
+  border-left:7px solid var(--red);
+  border-radius:10px;
+  padding:22px;
+  font-size:17px;
+  line-height:1.6;
+  font-weight:700;
+}
+
+#sise-foro-reflexion .purpose{
+  background:#FFF1F5;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:22px;
+  color:#333;
+}
+
+#sise-foro-reflexion .cta{
+  grid-column:1 / -1;
+  background:white;
+  border-radius:10px;
+  padding:24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  color:#333;
+}
+
+#sise-foro-reflexion .cta-text h3{
+  margin:0 0 6px;
+  color:var(--dark);
+  font-size:22px;
+  font-weight:900;
+}
+
+#sise-foro-reflexion .cta-text p{
+  margin:0;
+  font-size:15px;
+  line-height:1.6;
+}
+
+#sise-foro-reflexion .btn-foro{
+  display:inline-block;
+  background:var(--red);
+  color:white;
+  text-decoration:none;
+  padding:14px 24px;
+  border-radius:6px;
+  font-weight:900;
+  white-space:nowrap;
+  transition:.25s ease;
+}
+
+#sise-foro-reflexion .btn-foro:hover{background:#E30048;}
+
+@media(max-width:850px){
+  #sise-foro-reflexion .foro-card{padding:24px;}
+  #sise-foro-reflexion h2{font-size:28px;}
+  #sise-foro-reflexion .title-row{flex-direction:column;}
+  #sise-foro-reflexion .content{grid-template-columns:1fr;}
+  #sise-foro-reflexion .wide,
+  #sise-foro-reflexion .cta{grid-column:auto;}
+  #sise-foro-reflexion .cta{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+</style>
+
+<div class="foro-card">
+
+  <div class="title-row">
+    <div class="title-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        <path d="M8 8h8"></path>
+        <path d="M8 12h5"></path>
+      </svg>
+    </div>
+
+    <div>
+      <h2>¿Qué está dificultando la gestión de tu aula virtual?</h2>
+      <div class="subtitle">Foro de reflexión · Autodiagnóstico de la práctica docente</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="box wide">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path>
+        </svg>
+        <h3>Bienvenido(a)</h3>
+      </div>
+
+      <p>
+        Gestionar un aula virtual no consiste únicamente en publicar materiales y actividades. También implica organizar la experiencia, orientar al estudiante, acompañar su avance y facilitar que encuentre con claridad qué debe revisar, realizar y entregar.
+      </p>
+
+      <p>
+        En la práctica, pueden aparecer dificultades que afectan esta experiencia: módulos poco claros, instrucciones dispersas, recursos difíciles de ubicar, fechas confusas, baja participación o exceso de consultas repetitivas. Este foro te invita a mirar tu propia aula virtual e identificar qué aspecto requiere mayor atención.
+      </p>
+    </div>
+
+    <div class="box question-box">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+        <h3>Pregunta poderosa</h3>
+      </div>
+
+      <p>
+        Piensa en una situación real que estés experimentando actualmente al gestionar tu aula virtual.
+      </p>
+
+      <p class="highlight">
+        ¿Cuál es actualmente la principal dificultad que enfrentas al gestionar tu aula virtual y cómo consideras que esta situación afecta la experiencia de aprendizaje de tus estudiantes?
+      </p>
+    </div>
+
+    <div class="box">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 19V5"></path>
+          <path d="M4 19h16"></path>
+          <path d="M8 13h8"></path>
+          <path d="M8 9h5"></path>
+        </svg>
+        <h3>Profundiza tu análisis</h3>
+      </div>
+
+      <ul>
+        <li>¿Los estudiantes encuentran con facilidad los materiales, actividades y fechas importantes?</li>
+        <li>¿Las instrucciones de tus actividades son suficientemente claras y visibles?</li>
+        <li>¿Qué consultas o dificultades se repiten con mayor frecuencia entre tus estudiantes?</li>
+        <li>¿Qué aspecto de la organización, comunicación o seguimiento te genera mayor esfuerzo como docente?</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 4h16v16H4z"></path>
+          <path d="M8 8h8"></path>
+          <path d="M8 12h8"></path>
+          <path d="M8 16h5"></path>
+        </svg>
+        <h3>Instrucciones de participación</h3>
+      </div>
+
+      <ol>
+        <li>
+          <strong>Identifica una dificultad concreta:</strong> piensa en una situación real que actualmente se presenta en la gestión de tu aula virtual.
+        </li>
+        <li>
+          <strong>Explica cómo se manifiesta:</strong> describe brevemente qué ocurre y cómo impacta en la experiencia o autonomía de tus estudiantes.
+        </li>
+        <li>
+          <strong>Proyecta una mejora:</strong> señala qué aspecto te gustaría fortalecer durante este aprendizaje. No necesitas plantear todavía una solución definitiva.
+        </li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <h3>Reglas rápidas</h3>
+      </div>
+
+      <ul>
+        <li>Escribe una respuesta breve de 80 a 120 palabras.</li>
+        <li>Parte de una situación que realmente hayas observado en tu aula virtual.</li>
+        <li>Evita respuestas generales: describe un problema específico y su impacto.</li>
+        <li>No necesitas responder a un compañero en esta actividad inicial.</li>
+      </ul>
+    </div>
+
+    <div class="quote wide">
+      “Si pudiera mejorar un solo aspecto de mi aula virtual desde hoy, comenzaría por…”
+    </div>
+
+    <div class="purpose wide">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v4"></path>
+          <path d="M12 18v4"></path>
+          <path d="M2 12h4"></path>
+          <path d="M18 12h4"></path>
+        </svg>
+        <h3>Propósito de esta actividad</h3>
+      </div>
+
+      <p>
+        Al finalizar este foro podrás identificar y analizar una dificultad actual en la gestión de tu aula virtual, reconociendo cómo influye en la organización, la comunicación, la autonomía y la experiencia de aprendizaje de tus estudiantes.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>
